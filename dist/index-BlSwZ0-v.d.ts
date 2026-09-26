@@ -3,7 +3,8 @@ import * as React$1 from 'react';
 interface SlotElementsProps {
     slotId: string;
 }
-declare const SlotElements: (props: SlotElementsProps) => React$1.JSX.Element;
+/** The workflow host supplies the live implementation through its module registry. */
+declare const SlotElements: ({ slotId }: SlotElementsProps) => React$1.JSX.Element;
 
 interface ExportManagerProps {
     /** Slot to manage export for (e.g. case id). Required so 3rd party controls can render one per slot. */

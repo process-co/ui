@@ -381,7 +381,7 @@ These components work with the host’s `TemplateFieldProvider` context and are 
 | **SlotDragHandle** | Drag handle for reordering within a slot. |
 | **ExportManager** | Button or full form for managing how a slot’s result is exported (mapping or code). Opens the host’s export editor pane when clicked. |
 
-When running inside the flow editor, the host wires slot state and callbacks; you do not pass slot state yourself. In Storybook or element-dev-server, these components render as stubs or use dev context where available.
+When running inside the flow editor, the host wires slot state and callbacks; you do not pass slot state yourself. The host renders each slot element using its exact source-version presentation. The standalone `SlotElements` stub shows a host-required message; it does not fetch namespace logos or display sample integrations. In Storybook or element-dev-server, these components render as stubs or use dev context where available.
 
 ### ExportManager
 

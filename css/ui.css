@@ -196,9 +196,6 @@
   .uii\:left-2 {
     left: calc(var(--uii-spacing) * 2);
   }
-  .uii\:z-20 {
-    z-index: 20;
-  }
   .uii\:z-50 {
     z-index: 50;
   }
@@ -1156,6 +1153,9 @@
   .uii\:max-h-\[min\(20rem\,80vh\)\] {
     max-height: min(20rem, 80vh);
   }
+  .uii\:min-h-10 {
+    min-height: calc(var(--uii-spacing) * 10);
+  }
   .uii\:min-h-\[56px\] {
     min-height: 56px;
   }
@@ -1167,9 +1167,6 @@
   }
   .uii\:w-7 {
     width: calc(var(--uii-spacing) * 7);
-  }
-  .uii\:w-8 {
-    width: calc(var(--uii-spacing) * 8);
   }
   .uii\:w-9 {
     width: calc(var(--uii-spacing) * 9);
@@ -1231,9 +1228,6 @@
   .uii\:scroll-my-1 {
     scroll-margin-block: calc(var(--uii-spacing) * 1);
   }
-  .uii\:flex-row {
-    flex-direction: row;
-  }
   .uii\:flex-wrap {
     flex-wrap: wrap;
   }
@@ -1245,9 +1239,6 @@
   }
   .uii\:justify-center {
     justify-content: center;
-  }
-  .uii\:justify-start {
-    justify-content: flex-start;
   }
   .uii\:gap-1 {
     gap: calc(var(--uii-spacing) * 1);
@@ -1453,9 +1444,6 @@
   }
   .uii\:fill-current {
     fill: currentcolor;
-  }
-  .uii\:object-contain {
-    object-fit: contain;
   }
   .uii\:p-1 {
     padding: calc(var(--uii-spacing) * 1);
