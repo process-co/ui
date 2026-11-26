@@ -7,6 +7,98 @@ import { jsx, Fragment, jsxs } from 'react/jsx-runtime';
 // src/components/fields/index.tsx
 var DevContext = createContext(null);
 
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/shared/src/utils.js
+var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+var mergeClasses = (...classes) => classes.filter((className, index2, array) => {
+  return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index2;
+}).join(" ").trim();
+
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/defaultAttributes.js
+var defaultAttributes = {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: 24,
+  height: 24,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round"
+};
+
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/Icon.js
+var Icon = forwardRef(
+  ({
+    color = "currentColor",
+    size: size4 = 24,
+    strokeWidth = 2,
+    absoluteStrokeWidth,
+    className = "",
+    children,
+    iconNode,
+    ...rest
+  }, ref) => {
+    return createElement(
+      "svg",
+      {
+        ref,
+        ...defaultAttributes,
+        width: size4,
+        height: size4,
+        stroke: color,
+        strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size4) : strokeWidth,
+        className: mergeClasses("lucide", className),
+        ...rest
+      },
+      [
+        ...iconNode.map(([tag, attrs]) => createElement(tag, attrs)),
+        ...Array.isArray(children) ? children : [children]
+      ]
+    );
+  }
+);
+
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/createLucideIcon.js
+var createLucideIcon = (iconName, iconNode) => {
+  const Component = forwardRef(
+    ({ className, ...props }, ref) => createElement(Icon, {
+      ref,
+      iconNode,
+      className: mergeClasses(`lucide-${toKebabCase(iconName)}`, className),
+      ...props
+    })
+  );
+  Component.displayName = `${iconName}`;
+  return Component;
+};
+
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/check.js
+var __iconNode = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
+var Check = createLucideIcon("Check", __iconNode);
+
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/chevron-down.js
+var __iconNode2 = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
+var ChevronDown = createLucideIcon("ChevronDown", __iconNode2);
+
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/chevron-up.js
+var __iconNode3 = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
+var ChevronUp = createLucideIcon("ChevronUp", __iconNode3);
+
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/external-link.js
+var __iconNode4 = [
+  ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+  ["path", { d: "M10 14 21 3", key: "gplh6r" }],
+  ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
+];
+var ExternalLink = createLucideIcon("ExternalLink", __iconNode4);
+
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/x.js
+var __iconNode5 = [
+  ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
+  ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
+];
+var X = createLucideIcon("X", __iconNode5);
+
 // ../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
 function r(e) {
   var t, f, n = "";
@@ -3070,6 +3162,8 @@ function useResolvedExpectedType(expectedType, devCtx) {
   }, [expectedType, inferredTypes]);
 }
 function Input({
+  sensitive = false,
+  type = "text",
   fieldName,
   label,
   value,
@@ -3132,7 +3226,20 @@ function Input({
       )
     },
     "Aa"
-  )), /* @__PURE__ */ React33.createElement("div", { className: "uii:mt-0.5" }, /* @__PURE__ */ React33.createElement(
+  )), /* @__PURE__ */ React33.createElement("div", { className: "uii:mt-0.5" }, sensitive || type === "password" ? /* @__PURE__ */ React33.createElement(
+    MockPasswordInput,
+    {
+      key: fieldName,
+      fieldName,
+      label,
+      value,
+      onChange,
+      placeholder,
+      disabled,
+      className: editorClassName,
+      invalid: showError
+    }
+  ) : /* @__PURE__ */ React33.createElement(
     "input",
     {
       id: fieldName,
@@ -3153,6 +3260,70 @@ function Input({
       )
     }
   )));
+}
+function MockPasswordInput({ fieldName, label, value, onChange, placeholder, disabled, className, invalid }) {
+  const input = React33.useRef(null);
+  const [draft, setDraft] = React33.useState();
+  const [expressionDraft, setExpressionDraft] = React33.useState();
+  const stored = typeof value === "object" && value !== null ? value : void 0;
+  const legacyLiteral = stored && (stored.format === "template" || stored.format === "text") && !stored.expression.includes("{{");
+  const reference = legacyLiteral ? void 0 : stored;
+  const expressionMode = expressionDraft !== void 0 || Boolean(reference);
+  const literal = draft ?? (typeof value === "string" ? value : legacyLiteral ? stored.expression : "");
+  const shown = expressionMode ? expressionDraft ?? reference?.expression ?? "" : literal;
+  function commit(next) {
+    setDraft(void 0);
+    setExpressionDraft(void 0);
+    onChange(next);
+  }
+  return /* @__PURE__ */ React33.createElement(React33.Fragment, null, /* @__PURE__ */ React33.createElement("div", { className: cn(
+    "uii:flex uii:h-9 uii:items-center uii:rounded-sm uii:border uii:border-input uii:bg-background focus-within:uii:ring-2 focus-within:uii:ring-ring/50",
+    invalid && "uii:border-red-500",
+    className
+  ) }, /* @__PURE__ */ React33.createElement(
+    "input",
+    {
+      ref: input,
+      id: fieldName,
+      name: fieldName,
+      "aria-label": label,
+      "aria-invalid": invalid || void 0,
+      type: expressionMode ? "text" : "password",
+      autoComplete: expressionMode ? "off" : "new-password",
+      spellCheck: false,
+      disabled,
+      value: shown,
+      placeholder: expressionMode ? "Enter expression\u2026" : placeholder ?? "Enter a value\u2026",
+      onChange: (event) => {
+        const text = event.target.value;
+        if (expressionMode) {
+          setExpressionDraft(text);
+          onChange({ type: "expression", format: reference?.format ?? "template", expression: text });
+        } else {
+          setDraft(text);
+        }
+      },
+      className: "uii:min-w-0 uii:flex-1 uii:bg-transparent uii:px-3 uii:font-mono uii:text-sm uii:outline-none"
+    }
+  ), !disabled && /* @__PURE__ */ React33.createElement(
+    "button",
+    {
+      type: "button",
+      className: "uii:h-full uii:border-l uii:px-2 uii:text-blue-600",
+      "aria-label": expressionMode ? reference ? "Clear expression" : "Cancel expression" : `Use an expression for ${label}`,
+      onClick: () => {
+        if (!expressionMode) {
+          setExpressionDraft("");
+          input.current?.focus();
+        } else if (stored && (reference || stored.expression === expressionDraft)) {
+          commit("");
+        } else {
+          setExpressionDraft(void 0);
+        }
+      }
+    },
+    expressionMode ? /* @__PURE__ */ React33.createElement(X, { size: 13 }) : /* @__PURE__ */ React33.createElement(ExternalLink, { size: 13 })
+  )), !disabled && !expressionMode && draft !== void 0 && /* @__PURE__ */ React33.createElement("div", { className: "uii:mt-1 uii:text-xs uii:text-muted-foreground" }, draft && "Plain text is visible in the workflow source. ", /* @__PURE__ */ React33.createElement("button", { type: "button", className: "uii:underline", onClick: () => commit(draft) }, draft ? "Use as plain text" : "Clear value")));
 }
 
 // ../../node_modules/.pnpm/@radix-ui+number@1.1.1/node_modules/@radix-ui/number/dist/index.mjs
@@ -8137,7 +8308,7 @@ function wrapArray(array, startIndex) {
 var Root22 = Select;
 var Trigger = SelectTrigger;
 var Value = SelectValue;
-var Icon = SelectIcon;
+var Icon2 = SelectIcon;
 var Portal2 = SelectPortal;
 var Content2 = SelectContent;
 var Viewport = SelectViewport;
@@ -8148,83 +8319,6 @@ var ItemText = SelectItemText;
 var ItemIndicator = SelectItemIndicator;
 var ScrollUpButton = SelectScrollUpButton;
 var ScrollDownButton = SelectScrollDownButton;
-
-// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/shared/src/utils.js
-var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-var mergeClasses = (...classes) => classes.filter((className, index2, array) => {
-  return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index2;
-}).join(" ").trim();
-
-// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/defaultAttributes.js
-var defaultAttributes = {
-  xmlns: "http://www.w3.org/2000/svg",
-  width: 24,
-  height: 24,
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 2,
-  strokeLinecap: "round",
-  strokeLinejoin: "round"
-};
-
-// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/Icon.js
-var Icon2 = forwardRef(
-  ({
-    color = "currentColor",
-    size: size4 = 24,
-    strokeWidth = 2,
-    absoluteStrokeWidth,
-    className = "",
-    children,
-    iconNode,
-    ...rest
-  }, ref) => {
-    return createElement(
-      "svg",
-      {
-        ref,
-        ...defaultAttributes,
-        width: size4,
-        height: size4,
-        stroke: color,
-        strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size4) : strokeWidth,
-        className: mergeClasses("lucide", className),
-        ...rest
-      },
-      [
-        ...iconNode.map(([tag, attrs]) => createElement(tag, attrs)),
-        ...Array.isArray(children) ? children : [children]
-      ]
-    );
-  }
-);
-
-// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/createLucideIcon.js
-var createLucideIcon = (iconName, iconNode) => {
-  const Component = forwardRef(
-    ({ className, ...props }, ref) => createElement(Icon2, {
-      ref,
-      iconNode,
-      className: mergeClasses(`lucide-${toKebabCase(iconName)}`, className),
-      ...props
-    })
-  );
-  Component.displayName = `${iconName}`;
-  return Component;
-};
-
-// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/check.js
-var __iconNode = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
-var Check = createLucideIcon("Check", __iconNode);
-
-// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/chevron-down.js
-var __iconNode2 = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
-var ChevronDown = createLucideIcon("ChevronDown", __iconNode2);
-
-// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/chevron-up.js
-var __iconNode3 = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
-var ChevronUp = createLucideIcon("ChevronUp", __iconNode3);
 
 // src/components/ui/select.tsx
 function Select2({
@@ -8258,7 +8352,7 @@ function SelectTrigger2({
       ...props
     },
     children,
-    /* @__PURE__ */ React33.createElement(Icon, { asChild: true }, /* @__PURE__ */ React33.createElement(ChevronDown, { className: "uii:size-4 uii:opacity-50" }))
+    /* @__PURE__ */ React33.createElement(Icon2, { asChild: true }, /* @__PURE__ */ React33.createElement(ChevronDown, { className: "uii:size-4 uii:opacity-50" }))
   );
 }
 function SelectContent2({
@@ -9315,6 +9409,8 @@ lucide-react/dist/esm/createLucideIcon.js:
 lucide-react/dist/esm/icons/check.js:
 lucide-react/dist/esm/icons/chevron-down.js:
 lucide-react/dist/esm/icons/chevron-up.js:
+lucide-react/dist/esm/icons/external-link.js:
+lucide-react/dist/esm/icons/x.js:
 lucide-react/dist/esm/lucide-react.js:
   (**
    * @license lucide-react v0.476.0 - ISC

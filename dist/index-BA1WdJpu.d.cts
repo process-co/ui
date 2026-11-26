@@ -32,6 +32,7 @@ declare function LogicToggleButton({ className, children, ...props }: LogicToggl
 type FieldValue = string | {
     expression: string;
     type: 'expression';
+    format?: string;
     value?: string;
 };
 /**
@@ -169,6 +170,9 @@ declare function getStringConstants(inferredType: string): string[];
 declare function getNumberConstants(inferredType: string): number[];
 
 interface InputProps {
+    /** Password entry keeps literals masked until the author explicitly chooses an expression. */
+    sensitive?: boolean;
+    type?: 'text' | 'password';
     /**
      * Field name/key.
      * Used for Yjs field path and validation error tracking.
@@ -224,7 +228,7 @@ interface InputProps {
  * />
  * ```
  */
-declare function Input({ fieldName, label, value, onChange, disabled, placeholder, expectedType, required, hasRequiredError, className, editorClassName, showCaseSensitivity, caseSensitive, onCaseSensitiveChange, }: InputProps): React.JSX.Element;
+declare function Input({ sensitive, type, fieldName, label, value, onChange, disabled, placeholder, expectedType, required, hasRequiredError, className, editorClassName, showCaseSensitivity, caseSensitive, onCaseSensitiveChange, }: InputProps): React.JSX.Element;
 
 interface SelectOption {
     value: string;

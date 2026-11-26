@@ -8631,6 +8631,21 @@ var ChevronUp = createLucideIcon("ChevronUp", __iconNode4);
 var __iconNode5 = [["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]];
 var Circle = createLucideIcon("Circle", __iconNode5);
 
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/external-link.js
+var __iconNode6 = [
+  ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+  ["path", { d: "M10 14 21 3", key: "gplh6r" }],
+  ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
+];
+var ExternalLink = createLucideIcon("ExternalLink", __iconNode6);
+
+// ../../node_modules/.pnpm/lucide-react@0.476.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/x.js
+var __iconNode7 = [
+  ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
+  ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
+];
+var X = createLucideIcon("X", __iconNode7);
+
 // src/components/ui/dropdown-menu.tsx
 function DropdownMenu2({
   ...props
@@ -8944,6 +8959,8 @@ function useResolvedExpectedType(expectedType, devCtx) {
   }, [expectedType, inferredTypes]);
 }
 function Input({
+  sensitive = false,
+  type = "text",
   fieldName,
   label,
   value,
@@ -9006,7 +9023,20 @@ function Input({
       )
     },
     "Aa"
-  )), /* @__PURE__ */ React45__namespace.createElement("div", { className: "uii:mt-0.5" }, /* @__PURE__ */ React45__namespace.createElement(
+  )), /* @__PURE__ */ React45__namespace.createElement("div", { className: "uii:mt-0.5" }, sensitive || type === "password" ? /* @__PURE__ */ React45__namespace.createElement(
+    MockPasswordInput,
+    {
+      key: fieldName,
+      fieldName,
+      label,
+      value,
+      onChange: onChange2,
+      placeholder,
+      disabled: disabled2,
+      className: editorClassName,
+      invalid: showError
+    }
+  ) : /* @__PURE__ */ React45__namespace.createElement(
     "input",
     {
       id: fieldName,
@@ -9027,6 +9057,70 @@ function Input({
       )
     }
   )));
+}
+function MockPasswordInput({ fieldName, label, value, onChange: onChange2, placeholder, disabled: disabled2, className, invalid }) {
+  const input = React45__namespace.useRef(null);
+  const [draft, setDraft] = React45__namespace.useState();
+  const [expressionDraft, setExpressionDraft] = React45__namespace.useState();
+  const stored = typeof value === "object" && value !== null ? value : void 0;
+  const legacyLiteral = stored && (stored.format === "template" || stored.format === "text") && !stored.expression.includes("{{");
+  const reference = legacyLiteral ? void 0 : stored;
+  const expressionMode = expressionDraft !== void 0 || Boolean(reference);
+  const literal = draft ?? (typeof value === "string" ? value : legacyLiteral ? stored.expression : "");
+  const shown = expressionMode ? expressionDraft ?? reference?.expression ?? "" : literal;
+  function commit(next) {
+    setDraft(void 0);
+    setExpressionDraft(void 0);
+    onChange2(next);
+  }
+  return /* @__PURE__ */ React45__namespace.createElement(React45__namespace.Fragment, null, /* @__PURE__ */ React45__namespace.createElement("div", { className: cn(
+    "uii:flex uii:h-9 uii:items-center uii:rounded-sm uii:border uii:border-input uii:bg-background focus-within:uii:ring-2 focus-within:uii:ring-ring/50",
+    invalid && "uii:border-red-500",
+    className
+  ) }, /* @__PURE__ */ React45__namespace.createElement(
+    "input",
+    {
+      ref: input,
+      id: fieldName,
+      name: fieldName,
+      "aria-label": label,
+      "aria-invalid": invalid || void 0,
+      type: expressionMode ? "text" : "password",
+      autoComplete: expressionMode ? "off" : "new-password",
+      spellCheck: false,
+      disabled: disabled2,
+      value: shown,
+      placeholder: expressionMode ? "Enter expression\u2026" : placeholder ?? "Enter a value\u2026",
+      onChange: (event) => {
+        const text2 = event.target.value;
+        if (expressionMode) {
+          setExpressionDraft(text2);
+          onChange2({ type: "expression", format: reference?.format ?? "template", expression: text2 });
+        } else {
+          setDraft(text2);
+        }
+      },
+      className: "uii:min-w-0 uii:flex-1 uii:bg-transparent uii:px-3 uii:font-mono uii:text-sm uii:outline-none"
+    }
+  ), !disabled2 && /* @__PURE__ */ React45__namespace.createElement(
+    "button",
+    {
+      type: "button",
+      className: "uii:h-full uii:border-l uii:px-2 uii:text-blue-600",
+      "aria-label": expressionMode ? reference ? "Clear expression" : "Cancel expression" : `Use an expression for ${label}`,
+      onClick: () => {
+        if (!expressionMode) {
+          setExpressionDraft("");
+          input.current?.focus();
+        } else if (stored && (reference || stored.expression === expressionDraft)) {
+          commit("");
+        } else {
+          setExpressionDraft(void 0);
+        }
+      }
+    },
+    expressionMode ? /* @__PURE__ */ React45__namespace.createElement(X, { size: 13 }) : /* @__PURE__ */ React45__namespace.createElement(ExternalLink, { size: 13 })
+  )), !disabled2 && !expressionMode && draft !== void 0 && /* @__PURE__ */ React45__namespace.createElement("div", { className: "uii:mt-1 uii:text-xs uii:text-muted-foreground" }, draft && "Plain text is visible in the workflow source. ", /* @__PURE__ */ React45__namespace.createElement("button", { type: "button", className: "uii:underline", onClick: () => commit(draft) }, draft ? "Use as plain text" : "Clear value")));
 }
 
 // ../../node_modules/.pnpm/@radix-ui+number@1.1.1/node_modules/@radix-ui/number/dist/index.mjs
@@ -11576,7 +11670,7 @@ var Q = {
     faufsb: "semibold"
   }
 };
-var X = {
+var X2 = {
   GROUP: "duotone-group",
   PRIMARY: "primary",
   SECONDARY: "secondary"
@@ -12318,7 +12412,7 @@ var FONT_FAMILY_PATTERN = M;
 var _FONT_WEIGHT_TO_PREFIX = _objectSpread2({}, yt);
 familyProxy(_FONT_WEIGHT_TO_PREFIX);
 var ATTRIBUTES_WATCHED_FOR_MUTATION = ["class", "data-prefix", "data-icon", "data-fa-transform", "data-fa-mask"];
-var DUOTONE_CLASSES = X;
+var DUOTONE_CLASSES = X2;
 var RESERVED_CLASSES = [].concat(_toConsumableArray(Xt), _toConsumableArray(so));
 var initial = WINDOW.FontAwesomeConfig || {};
 function getAttrConfig(attr) {
@@ -14949,6 +15043,8 @@ lucide-react/dist/esm/icons/chevron-down.js:
 lucide-react/dist/esm/icons/chevron-right.js:
 lucide-react/dist/esm/icons/chevron-up.js:
 lucide-react/dist/esm/icons/circle.js:
+lucide-react/dist/esm/icons/external-link.js:
+lucide-react/dist/esm/icons/x.js:
 lucide-react/dist/esm/lucide-react.js:
   (**
    * @license lucide-react v0.476.0 - ISC
